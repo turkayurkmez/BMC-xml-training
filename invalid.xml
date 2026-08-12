@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MOCK VECTO GİRDİ DOSYASI — TAM, KASITLI HATALI ÖRNEK
+
+  Bu dosya "vecto_v1.0_TAM_GECERLI.xml" ile BİREBİR AYNI — TEK FARKLA:
+  Engine/FullLoadAndDragCurve içindeki dragTorque (P070) değerlerinden
+  eksi (-) işareti kaldırılmıştır.
+
+  GERÇEK VALIDATOR ÇIKTISI (lxml + gerçek VECTO şema zinciriyle test edildi):
+    Element 'Entry', attribute 'dragTorque':
+    [facet 'maxInclusive'] The value '80.00' is greater than the
+    maximum value allowed ('0.00').
+  (FullLoadAndDragCurve içindeki 5 Entry'nin her biri için tekrarlanır.)
+
+  Yani XSD, dragTorque'un EngineFLDDragTorqueType tipine göre her zaman
+  0 veya negatif olması gerektiğini (maxInclusive="0.00") biliyor ve
+  pozitif değeri kesin olarak reddediyor — bu, katılımcıların yaşadığı
+  "eksi işareti eksik" senaryosunun XSD'deki gerçek karşılığı.
+
+  EĞİTMEN NOTU: Modül 1.4 / 2.4'te önce bu dosyayı göster, "hangi
+  elemanda, hangi kural ihlal ediliyor?" diye sor; sonra GECERLI
+  dosyasıyla yan yana koyup farkın tek bir işaret olduğunu birlikte
+  bulun.
+-->
+
+<tns:VectoInputDeclaration 
+    xmlns:tns="urn:tugraz:ivt:VectoAPI:DeclarationInput:v1.0"
+    xmlns:v1="urn:tugraz:ivt:VectoAPI:DeclarationDefinitions:v1.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:di="http://www.w3.org/2000/09/xmldsig#"
+    xsi:schemaLocation="urn:tugraz:ivt:VectoAPI:DeclarationInput:v1.0 VectoInput.1.0.xsd
+                        urn:tugraz:ivt:VectoAPI:DeclarationDefinitions:v1.0 VectoDeclarationDefinitions.1.0.xsd"
+    schemaVersion="1.0">
+
+    <v1:Vehicle id="Vehicle_1">
+    
+
+        <!-- ===== VehicleBaseType alanları ===== -->
+        <v1:Manufacturer>MOCK Kamyon A.Ş.</v1:Manufacturer>                 <!-- P235 -->
+        <v1:ManufacturerAddress>Organize Sanayi Bölgesi, İzmir, TR</v1:ManufacturerAddress> <!-- P252 -->
+        <v1:Model>MOCK-T400</v1:Model>                                      <!-- P236 -->
+        <v1:VIN>MOCK1234567890001</v1:VIN>                                  <!-- P238 -->
+        <v1:Date>2024-03-15T09:00:00Z</v1:Date>                             <!-- P239 -->
+        <v1:LegislativeClass>N3</v1:LegislativeClass>                      <!-- P251 -->
+        <v1:VehicleCategory>Rigid Truck</v1:VehicleCategory>               <!-- P036 -->
+        <!-- AxleConfiguration (P037) opsiyonel, dahil edilmedi -->
+        <v1:CurbMassChassis>7500</v1:CurbMassChassis>                       <!-- P038 - [kg] -->
+        <v1:GrossVehicleMass>26000</v1:GrossVehicleMass>                    <!-- P041 - [kg] -->
+
+        <!-- ===== xs:choice: konvansiyonel araç dalı seçildi ===== -->
+        <v1:IdlingSpeed>560</v1:IdlingSpeed>                                <!-- P198 - [1/min] -->
+        <v1:RetarderType>None</v1:RetarderType>                            <!-- P052 -->
+        <!-- RetarderRatio (P053) opsiyonel, RetarderType=None olduğu için dahil edilmedi -->
+        <v1:AngledriveType>None</v1:AngledriveType>                        <!-- P180 -->
+        <v1:PTO>
+            <v1:PTOShaftsGearWheels>none</v1:PTOShaftsGearWheels>          <!-- P247 -->
+            <v1:PTOOtherElements>none</v1:PTOOtherElements>                <!-- P248 -->
+        </v1:PTO>
+        <v1:ZeroEmissionVehicle>false</v1:ZeroEmissionVehicle>             <!-- P269 -->
+        <v1:VocationalVehicle>false</v1:VocationalVehicle>                 <!-- P270 -->
+        <!-- NgTankSystem (P275) opsiyonel, dahil edilmedi -->
+        <v1:SleeperCab>false</v1:SleeperCab>                                <!-- P276 -->
+        <v1:ADAS>
+            <v1:EngineStopStart>false</v1:EngineStopStart>                 <!-- P271 -->
+            <v1:EcoRollWithoutEngineStop>false</v1:EcoRollWithoutEngineStop> <!-- P272 -->
+            <v1:EcoRollWithEngineStop>false</v1:EcoRollWithEngineStop>     <!-- P273 -->
+            <v1:PredictiveCruiseControl>none</v1:PredictiveCruiseControl>  <!-- P274 -->
+        </v1:ADAS>
+        <!-- TorqueLimits opsiyonel, dahil edilmedi -->
+
+        <v1:Components>
+
+            <!-- ===================== MOTOR (ENGINE) — zorunlu ===================== -->
+            <v1:Engine>
+                <v1:Data id="Engine_1">
+                    <v1:Manufacturer>MOCK Motor A.Ş.</v1:Manufacturer>              <!-- P200 -->
+                    <v1:Model>MOCK-E13H</v1:Model>                                  <!-- P201 -->
+                    <v1:CertificationNumber>e1*2007/46*0123*00</v1:CertificationNumber> <!-- P261 -->
+                    <v1:Date>2024-03-15T09:00:00Z</v1:Date>                         <!-- P203 -->
+                    <v1:AppVersion>3.6.10</v1:AppVersion>                           <!-- P204 -->
+                    <v1:Displacement>12800</v1:Displacement>                        <!-- P061 - [cm³] -->
+                    <v1:IdlingSpeed>560</v1:IdlingSpeed>                             <!-- P063 - [1/min] -->
+                    <v1:RatedSpeed>1800</v1:RatedSpeed>                              <!-- P249 - [1/min] -->
+                    <v1:RatedPower>315000</v1:RatedPower>                            <!-- P250 - [W] -->
+                    <v1:MaxEngineTorque>2100</v1:MaxEngineTorque>                    <!-- P259 - [Nm] -->
+                    <v1:WHTCUrban>1.0000</v1:WHTCUrban>                              <!-- P109 -->
+                    <v1:WHTCRural>1.0000</v1:WHTCRural>                              <!-- P110 -->
+                    <v1:WHTCMotorway>1.0000</v1:WHTCMotorway>                        <!-- P111 -->
+                    <v1:BFColdHot>1.0000</v1:BFColdHot>                              <!-- P159 -->
+                    <v1:CFRegPer>1.0000</v1:CFRegPer>                                <!-- P192 -->
+                    <v1:CFNCV>1.0000</v1:CFNCV>                                      <!-- P260 -->
+                    <v1:FuelType>Diesel CI</v1:FuelType>                             <!-- P193 -->
+                    <v1:FuelConsumptionMap>                                          <!-- P072/P073/P074 - min 4 Entry -->
+                        <v1:Entry engineSpeed="600.00"  torque="200.00"  fuelConsumption="4500.00" />
+                        <v1:Entry engineSpeed="1000.00" torque="800.00"  fuelConsumption="9800.00" />
+                        <v1:Entry engineSpeed="1400.00" torque="1500.00" fuelConsumption="16200.00" />
+                        <v1:Entry engineSpeed="1800.00" torque="1900.00" fuelConsumption="21000.00" />
+                    </v1:FuelConsumptionMap>
+                    <!--
+                        P068/P069/P070 - maxTorque (>=0.00) ile dragTorque (<=0.00)
+                        arasındaki fark, tam olarak "full load / motoring" işaret kuralı.
+                    -->
+                    <v1:FullLoadAndDragCurve>
+                        <v1:Entry engineSpeed="600.00"  maxTorque="0.00"    dragTorque="80.00" />
+                        <v1:Entry engineSpeed="1000.00" maxTorque="1200.00" dragTorque="120.00" />
+                        <v1:Entry engineSpeed="1400.00" maxTorque="2100.00" dragTorque="160.00" />
+                        <v1:Entry engineSpeed="1800.00" maxTorque="2450.00" dragTorque="210.00" />
+                        <v1:Entry engineSpeed="2200.00" maxTorque="2000.00" dragTorque="250.00" />
+                    </v1:FullLoadAndDragCurve>
+                </v1:Data>
+                <v1:Signature>
+                    <di:Reference URI="#Engine_1">
+                        <di:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+                        <di:DigestValue>TU9DS19TSUdOQVRVUkVfRU5HSU5FXzE=</di:DigestValue>
+                    </di:Reference>
+                </v1:Signature>
+            </v1:Engine>
+
+            <!-- ===================== ŞANZIMAN (GEARBOX) — zorunlu ===================== -->
+            <v1:Gearbox>
+                <v1:Data id="Gearbox_1">
+                    <v1:Manufacturer>MOCK Şanzıman A.Ş.</v1:Manufacturer>           <!-- P205 -->
+                    <v1:Model>MOCK-G12</v1:Model>                                   <!-- P206 -->
+                    <v1:CertificationNumber>e1*2007/46*0262*00</v1:CertificationNumber> <!-- P262 -->
+                    <v1:Date>2024-03-15T09:00:00Z</v1:Date>                         <!-- P208 -->
+                    <v1:AppVersion>3.6.10</v1:AppVersion>                           <!-- P209 -->
+                    <v1:TransmissionType>AMT</v1:TransmissionType>                  <!-- P076 -->
+                    <v1:MainCertificationMethod>Standard values</v1:MainCertificationMethod> <!-- P254 -->
+                    <v1:Gears>
+                        <v1:Gear number="1">
+                            <v1:Ratio>2.500</v1:Ratio>                              <!-- P078 -->
+                            <!-- MaxTorque (P157) ve MaxSpeed (P194) opsiyonel, dahil edilmedi -->
+                            <v1:TorqueLossMap>                                       <!-- P096/P097/P098 - min 4 Entry -->
+                                <v1:Entry inputSpeed="600.00"  inputTorque="200.00"  torqueLoss="5.00" />
+                                <v1:Entry inputSpeed="1000.00" inputTorque="800.00"  torqueLoss="8.00" />
+                                <v1:Entry inputSpeed="1400.00" inputTorque="1500.00" torqueLoss="12.00" />
+                                <v1:Entry inputSpeed="1800.00" inputTorque="1900.00" torqueLoss="15.00" />
+                            </v1:TorqueLossMap>
+                        </v1:Gear>
+                    </v1:Gears>
+                </v1:Data>
+                <v1:Signature>
+                    <di:Reference URI="#Gearbox_1">
+                        <di:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+                        <di:DigestValue>TU9DS19TSUdOQVRVUkVfR0VBUkJPWF8x</di:DigestValue>
+                    </di:Reference>
+                </v1:Signature>
+                <!-- TorqueConverter opsiyonel, TransmissionType=AMT için dahil edilmedi -->
+            </v1:Gearbox>
+
+            <!-- ===================== AKS DİŞLİSİ (AXLEGEAR) — zorunlu ===================== -->
+            <v1:Axlegear>
+                <v1:Data id="Axlegear_1">
+                    <v1:Manufacturer>MOCK Aks A.Ş.</v1:Manufacturer>                <!-- P215 -->
+                    <v1:Model>MOCK-AX10</v1:Model>                                  <!-- P216 -->
+                    <v1:CertificationNumber>e1*2007/46*0264*00</v1:CertificationNumber> <!-- P264 -->
+                    <v1:Date>2024-03-15T09:00:00Z</v1:Date>                         <!-- P218 -->
+                    <v1:AppVersion>3.6.10</v1:AppVersion>                           <!-- P219 -->
+                    <v1:LineType>Single reduction axle</v1:LineType>               <!-- P253 -->
+                    <v1:Ratio>2.643</v1:Ratio>                                      <!-- P150 -->
+                    <v1:CertificationMethod>Standard values</v1:CertificationMethod> <!-- P256 -->
+                    <v1:TorqueLossMap>                                              <!-- P151/P152/P153 - min 4 Entry -->
+                        <v1:Entry inputSpeed="200.00" inputTorque="500.00"  torqueLoss="10.00" />
+                        <v1:Entry inputSpeed="400.00" inputTorque="1000.00" torqueLoss="15.00" />
+                        <v1:Entry inputSpeed="600.00" inputTorque="1500.00" torqueLoss="20.00" />
+                        <v1:Entry inputSpeed="800.00" inputTorque="2000.00" torqueLoss="25.00" />
+                    </v1:TorqueLossMap>
+                </v1:Data>
+                <v1:Signature>
+                    <di:Reference URI="#Axlegear_1">
+                        <di:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+                        <di:DigestValue>TU9DS19TSUdOQVRVUkVfQVhMRUdFQVJfMQ==</di:DigestValue>
+                    </di:Reference>
+                </v1:Signature>
+            </v1:Axlegear>
+
+            <!-- ===================== AKS VE TEKERLEKLER (AXLEWHEELS) — zorunlu, Signature YOK ===================== -->
+            <v1:AxleWheels>
+                <v1:Data>
+                    <v1:Axles>
+                        <!-- En az 2, en fazla 4 Axle zorunlu -->
+                        <v1:Axle axleNumber="1">
+                            <v1:AxleType>VehicleNonDriven</v1:AxleType>            <!-- P154 -->
+                            <v1:TwinTyres>false</v1:TwinTyres>                      <!-- P045 -->
+                            <v1:Steered>true</v1:Steered>                           <!-- P195 -->
+                            <v1:Tyre>
+                                <v1:Data id="Tyre_Axle1">
+                                    <v1:Manufacturer>MOCK Lastik A.Ş.</v1:Manufacturer> <!-- P230 -->
+                                    <v1:Model>MOCK-Road</v1:Model>                  <!-- P231 -->
+                                    <v1:CertificationNumber>e1*2007/46*0267*00</v1:CertificationNumber> <!-- P267 -->
+                                    <v1:Date>2024-03-15T09:00:00Z</v1:Date>         <!-- P233 -->
+                                    <v1:AppVersion>3.6.10</v1:AppVersion>           <!-- P234 -->
+                                    <v1:Dimension>315/70 R22.5</v1:Dimension>       <!-- P108 -->
+                                    <v1:RRCDeclared>0.0055</v1:RRCDeclared>         <!-- P046 -->
+                                    <v1:FzISO>3500</v1:FzISO>                        <!-- P047 - [N] -->
+                                </v1:Data>
+                                <v1:Signature>
+                                    <di:Reference URI="#Tyre_Axle1">
+                                        <di:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+                                        <di:DigestValue>TU9DS19TSUdOQVRVUkVfVFlSRV9BWExFMQ==</di:DigestValue>
+                                    </di:Reference>
+                                </v1:Signature>
+                            </v1:Tyre>
+                        </v1:Axle>
+                        <v1:Axle axleNumber="2">
+                            <v1:AxleType>VehicleDriven</v1:AxleType>               <!-- P154 -->
+                            <v1:TwinTyres>true</v1:TwinTyres>                       <!-- P045 -->
+                            <v1:Steered>false</v1:Steered>                          <!-- P195 -->
+                            <v1:Tyre>
+                                <v1:Data id="Tyre_Axle2">
+                                    <v1:Manufacturer>MOCK Lastik A.Ş.</v1:Manufacturer> <!-- P230 -->
+                                    <v1:Model>MOCK-Drive</v1:Model>                 <!-- P231 -->
+                                    <v1:CertificationNumber>e1*2007/46*0267*01</v1:CertificationNumber> <!-- P267 -->
+                                    <v1:Date>2024-03-15T09:00:00Z</v1:Date>         <!-- P233 -->
+                                    <v1:AppVersion>3.6.10</v1:AppVersion>           <!-- P234 -->
+                                    <v1:Dimension>315/70 R22.5</v1:Dimension>       <!-- P108 -->
+                                    <v1:RRCDeclared>0.0065</v1:RRCDeclared>         <!-- P046 -->
+                                    <v1:FzISO>3800</v1:FzISO>                        <!-- P047 - [N] -->
+                                </v1:Data>
+                                <v1:Signature>
+                                    <di:Reference URI="#Tyre_Axle2">
+                                        <di:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+                                        <di:DigestValue>TU9DS19TSUdOQVRVUkVfVFlSRV9BWExFMg==</di:DigestValue>
+                                    </di:Reference>
+                                </v1:Signature>
+                            </v1:Tyre>
+                        </v1:Axle>
+                    </v1:Axles>
+                </v1:Data>
+            </v1:AxleWheels>
+
+            <!-- ===================== YARDIMCI SİSTEMLER (AUXILIARIES) — zorunlu, Signature YOK ===================== -->
+            <v1:Auxiliaries>
+                <v1:Data>
+                    <v1:Fan>
+                        <v1:Technology>Crankshaft mounted - Electronically controlled visco clutch</v1:Technology> <!-- P181 -->
+                    </v1:Fan>
+                    <v1:SteeringPump>
+                        <v1:Technology>Fixed displacement</v1:Technology>          <!-- P182 -->
+                    </v1:SteeringPump>
+                    <v1:ElectricSystem>
+                        <v1:Technology>Standard technology</v1:Technology>         <!-- P183 -->
+                    </v1:ElectricSystem>
+                    <v1:PneumaticSystem>
+                        <v1:Technology>Small</v1:Technology>                       <!-- P184 -->
+                    </v1:PneumaticSystem>
+                    <v1:HVAC>
+                        <v1:Technology>None</v1:Technology>                        <!-- P185 -->
+                    </v1:HVAC>
+                </v1:Data>
+            </v1:Auxiliaries>
+
+            <!-- Angledrive, Retarder, AirDrag opsiyonel (minOccurs="0") — AngledriveType/RetarderType
+                 "None" seçildiği için tutarlı biçimde dahil edilmedi -->
+
+        </v1:Components>
+
+    </v1:Vehicle>
+
+</tns:VectoInputDeclaration>
